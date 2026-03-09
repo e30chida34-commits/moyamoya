@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ビジネス「モヤモヤ」解消診断</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        :root { --main: #1a3a5f; --accent: #d4af37; --bg: #fdfaf5; }
+        body { font-family: sans-serif; background-color: var(--bg); padding: 20px 15px; margin: 0; display: flex; justify-content: center; min-height: 100vh; }
+        .container { background: white; width: 100%; max-width: 450px; border-radius: 30px; padding: 40px 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 10px solid var(--main); height: fit-content; }
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.3s ease; }
+        h1 { font-size: 19px; color: var(--main); text-align: center; margin-bottom: 25px; line-height: 1.6; font-weight: bold; }
+        .btn-grid { display: grid; gap: 12px; }
+        button { background: #fff; border: 2px solid #eee; padding: 20px; border-radius: 15px; font-size: 16px; font-weight: bold; cursor: pointer; color: #444; width: 100%; }
+        button:active { background: var(--main); color: white; border-color: var(--main); }
+        .result-card { background: #fffdf5; border: 1px solid var(--accent); padding: 20px; border-radius: 15px; margin-top: 20px; }
+        .link-btn { display: block; background: #d4af37; color: white; padding: 20px; border-radius: 50px; text-decoration: none; margin-top: 25px; font-weight: bold; text-align: center; font-size: 18px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="step-0" class="step active">
+        <h1>5分でわかる！<br>ビジネス『モヤモヤ』解消診断</h1>
+        <p style="text-align:center; color:#666; font-size:14px; margin-bottom:30px;">「何から手をつければいい？」<br>そのモヤモヤ、プロの視点で整理します。</p>
+        <button onclick="nextStep(1)" style="background:var(--main); color:white; border:none;">診断をはじめる</button>
+    </div>
+    <div id="step-1" class="step">
+        <h1>ご年齢をお選びください</h1>
+        <div class="btn-grid">
+            <button onclick="nextStep(2)">20-40代</button>
+            <button onclick="nextStep(2)">50代</button>
+            <button onclick="nextStep(2)">60代以上</button>
+        </div>
+    </div>
+    <div id="step-2" class="step">
+        <h1>現在の状況は？</h1>
+        <div class="btn-grid">
+            <button onclick="nextStep(3)">個人事業主として活動中</button>
+            <button onclick="nextStep(3)">中小企業の経営・担当</button>
+        </div>
+    </div>
+    <div id="step-3" class="step">
+        <h1>今、一番の「モヤモヤ」は？</h1>
+        <div class="btn-grid">
+            <button onclick="showResult('work')">事務作業に追われて時間が足りない</button>
+            <button onclick="showResult('sales')">SNSや集客のやり方が合っているか不安</button>
+            <button onclick="showResult('biz')">補助金など、公的な支援を賢く使いたい</button>
+        </div>
+    </div>
+    <div id="result" class="step">
+        <h1>あなたの解消ルート</h1>
+        <div id="result-text" class="result-card"></div>
+        <a id="lp-link" href="#" class="link-btn">伴走サポートで解決する</a>
+    </div>
+</div>
+<script>
+    const MY_LIFF_ID = "2009352619-P8YzXd3A";
+    const MASTER_LP_URL = "https://liff.line.me/2009352619-jSxzbjZu";
+    liff.init({ liffId:2009366240-LlaC5xoy });
+    function nextStep(n) {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('step-' + n).classList.add('active');
+    }
+    function showResult(key) {
+        const resText = document.getElementById('result-text');
+        const linkBtn = document.getElementById('lp-link');
+        let title = "", desc = "", targetUrl = MASTER_LP_URL;
+        if (key === 'work') {
+            title = "AI・IT活用による『時間創出』";
+            desc = "最新技術を味方につけて、経営者としての自由な時間を取り戻しましょう。伴走型プログラムが最適です。";
+        } else if (key === 'sales') {
+            title = "戦略的マーケティングの再構築";
+            desc = "300件の実績に基づいた『売れる導線』を一緒に描きます。まずは企画から見直しましょう。";
+        } else {
+            title = "公的支援×ITのハイブリッド経営";
+            desc = "茨城県よろず支援拠点にて、千田悦子が無料でアドバイスいたします。賢く国の制度を使いましょう。";
+            targetUrl = "https://yorozu.it-ibaraki.jp/";
+        }
+        resText.innerHTML = `<strong>【${title}】</strong><p style="margin-top:10px;">${desc}</p>`;
+        linkBtn.href = targetUrl;
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('result').classList.add('active');
+    }
+</script>
+</body>
+</html>
